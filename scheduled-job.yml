@@ -1,0 +1,23 @@
+name: Hourly job with heartbeat monitoring
+
+on:
+  schedule:
+    - cron: '0 * * * *'  # Every hour
+  workflow_dispatch:       # Allow manual trigger
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Your actual job
+        run: |
+          echo "Running scheduled task..."
+          echo "Done at $(date -u)"
+
+      - name: Send heartbeat to Gabe
+        if: success()
+        uses: Scolliq/gabe-action@v1
+        with:
+          ping-url: ${{ secrets.GABE_PING_URL }}
